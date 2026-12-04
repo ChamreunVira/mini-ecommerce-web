@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   Search,
   SlidersHorizontal,
-  Layers,
   X,
   Laptop,
   Smartphone,
@@ -16,12 +15,12 @@ import {
   Camera,
   Tag,
   ChevronRight,
+  TagIcon,
 } from 'lucide-react';
 import { AppContainer } from '@/components/Container';
 import ProductCard from '@/components/ProductCard';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/EmptyState';
-import { TrustStrip } from '@/components/TrustStrip';
 import { categoryService } from '@/services/category-service';
 import { productService } from '@/services/product-service';
 import { Category, Product } from '@/types';
@@ -45,7 +44,7 @@ const getCategoryIcon = (name: string) => {
   if (lower.includes('tv') || lower.includes('display') || lower.includes('home')) return Tv;
   if (lower.includes('camera') || lower.includes('photo')) return Camera;
   if (lower.includes('sale') || lower.includes('deal') || lower.includes('discount')) return Tag;
-  return Layers;
+  return TagIcon;
 };
 
 export default function ProductsPage() {
