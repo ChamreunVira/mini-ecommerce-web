@@ -58,7 +58,7 @@ export const HomeCategory: React.FC = () => {
       if (response && response.success && Array.isArray(response.data) && response.data.length > 0) {
         setCategories(response.data.filter((c) => c.status === CategoryStatus.ACTIVE));
       }
-    } catch {
+    } catch { 
       // Fallback cards handle offline/empty states gracefully
     } finally {
       setIsLoading(false);

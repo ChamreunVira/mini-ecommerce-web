@@ -289,7 +289,7 @@ export const Navbar = () => {
               className="object-contain bg-transparent"
             />
             <div className="hidden sm:flex flex-col leading-tight">
-              <span className="text-lg font-bold tracking-tight text-[#C8102E] transition-colors">St4re</span>
+              <span className="text-lg font-bold tracking-tight text-[#C8102E] transition-colors">st4re</span>
               <span className="text-[10px] tracking-wide font-medium text-gray-400">Discover. Shop. Upgrade.</span>
             </div>
           </Link>
