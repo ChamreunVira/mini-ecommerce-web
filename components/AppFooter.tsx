@@ -69,12 +69,7 @@ const TRUST_BADGES = [
   },
 ];
 
-const PAYMENT_METHODS = [
-  { id: 1, name: 'Bakong KHQR', badge: KHQR },
-  // { id: 2, name: 'Cash on Delivery', badge: COD },
-  // { name: 'Visa', badge: 'VISA' },
-  // { name: 'Mastercard', badge: 'MC' },
-];
+const PAYMENT_METHODS = [{ id: 1, name: 'Bakong KHQR', badge: KHQR }];
 
 const AppFooter: React.FC = () => {
   return (
@@ -168,7 +163,7 @@ const AppFooter: React.FC = () => {
                   className="rounded-lg object-contain p-1"
                 />
                 <div className="flex flex-col">
-                  <span className="text-xl font-bold tracking-tight text-[#C8102E] leading-none">St4re</span>
+                  <span className="text-xl font-bold tracking-tight text-[#C8102E] leading-none">st4re</span>
                   <span className="text-[10px] tracking-wider uppercase font-medium text-slate-400 mt-1">
                     Discover. Shop. Upgrade.
                   </span>
