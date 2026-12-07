@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 import Link from 'next/link';
 import {
   Search,
@@ -202,7 +202,7 @@ export default function ProductsPage() {
                 : 'border border-slate-200/80 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
             }`}
           >
-            <Layers className="size-3.5" />
+            <Tag className="size-3.5" />
             <span>All Products</span>
           </button>
 
