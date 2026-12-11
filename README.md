@@ -2,7 +2,7 @@
 
 VStore Web is a modern e-commerce frontend built with Next.js. It provides a customer shopping experience and a protected administration area for managing the store.
 
-#Spoiler
+## Spoiler
 
 <img src='/image.png'/>
 
