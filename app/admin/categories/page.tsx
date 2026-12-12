@@ -110,7 +110,7 @@ export default function CategoriesPage() {
           <h1 className="text-2xl font-semibold">Category</h1>
           <p className="text-sm text-muted-foreground">Manage your catalog, name, and status.</p>
         </div>
-        <Button asChild>
+        <Button className="rounded-md!" asChild>
           <Link href="/admin/categories/new">
             <Plus />
             Add category

@@ -99,8 +99,8 @@ export const AppSidebar = () => {
               <div className="flex itmes-center gap-2">
                 <Image width={40} height={40} src="/assets/estore.png" alt="brand_img" className="object-contain" />
                 <div>
-                  <h1 className="font-semibold text-[16px] text-rose-600">St4re</h1>
-                  <p className="text-gray-600 text-xs">Mini Store</p>
+                  <h1 className="font-bold text-[18px] text-[#C8102E]">st4re</h1>
+                  <p className="text-gray-600 text-xs">Mini Electronic Sale</p>
                 </div>
               </div>
             </Link>
@@ -119,7 +119,7 @@ export const AppSidebar = () => {
                     <SidebarMenuButton asChild isActive={isRouteActive(pathname, item)} tooltip={item.title}>
                       <Link href={item.href}>
                         <item.icon />
-                        <span>{item.title}</span>
+                        <span className="font-medium text-[16px]">{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
 

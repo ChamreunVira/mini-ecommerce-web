@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         port: '8000',
         pathname: '/storage/**',
       },
+      {
+        protocol: 'http',
+        hostname: 'api.chamreunvira.me',
+        pathname: '/storage/**',
+      },
     ],
   },
 
