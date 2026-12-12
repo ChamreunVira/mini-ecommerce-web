@@ -4,10 +4,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
-import { ArrowLeft, Check, CreditCard, MapPin, Plus, ShieldCheck, ShoppingBag, X } from 'lucide-react';
+import { ArrowLeft, MapPin, Plus, ShieldCheck, ShoppingBag, X } from 'lucide-react';
 
 import { AppContainer } from '@/components/Container';
-import SectionHeading from '@/components/SectionHeading';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAppContext } from '@/context/AppContextProvider';
@@ -174,22 +173,18 @@ const CheckoutPage = () => {
         >
           <ArrowLeft className="size-3.5" /> Back
         </button>
-        <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#C8102E]">
-          Order Checkout
-        </span>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          Complete Your Purchase
-        </h1>
+        <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#C8102E]">Order Checkout</span>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Complete Your Purchase</h1>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Left Column: Delivery Address & Cart Items */}
         <div className="flex flex-col gap-8 lg:col-span-7">
           {/* Shipping Address Card */}
-          <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-md space-y-5 transition-shadow hover:shadow-lg">
+          <div className="rounded-md border border-slate-100 bg-white p-6 shadow-md space-y-5 transition-shadow hover:shadow-lg">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex size-9 items-center justify-center rounded-lg bg-red-50 text-[#C8102E]">
+                <div className="flex size-9 items-center justify-center rounded bg-red-50 text-[#C8102E]">
                   <MapPin className="size-4" />
                 </div>
                 <h2 className="text-lg font-bold text-slate-900">Shipping Address</h2>
@@ -200,7 +195,7 @@ const CheckoutPage = () => {
                   size="sm"
                   variant="outline"
                   onClick={() => setIsAddressFormOpen(true)}
-                  className="rounded-lg text-xs gap-1.5 cursor-pointer transition-all duration-200 active:scale-95"
+                  className="rounded text-xs gap-1.5 cursor-pointer transition-all duration-200 active:scale-95"
                 >
                   <Plus className="size-3.5" /> New Address
                 </Button>
@@ -215,15 +210,18 @@ const CheckoutPage = () => {
                     Select delivery destination:
                   </label>
                   <Select value={addressId} onValueChange={(val) => setAddressId(val)}>
-                    <SelectTrigger className="w-full rounded-lg border-slate-200 py-3 text-sm focus:ring-[#C8102E]/20 transition-all">
+                    <SelectTrigger className="w-full rounded border-slate-200 py-3 text-sm focus:ring-[#C8102E]/20 transition-all">
                       <SelectValue placeholder="Choose an address" />
                     </SelectTrigger>
-                    <SelectContent className="rounded-lg">
+                    <SelectContent className="rounded">
                       <SelectGroup>
                         {addresses.map((addr) => (
                           <SelectItem key={addr.id} value={String(addr.id)}>
                             <span className="font-medium text-slate-900">{addr.recipient_name}</span> &bull;{' '}
-                            <span className="text-slate-500">{addr.address_line}, {addr.city}</span> ({addr.phone})
+                            <span className="text-slate-500">
+                              {addr.address_line}, {addr.city}
+                            </span>{' '}
+                            ({addr.phone})
                           </SelectItem>
                         ))}
                       </SelectGroup>
@@ -231,19 +229,22 @@ const CheckoutPage = () => {
                   </Select>
                 </div>
               ) : (
-                <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/60 p-6 text-center">
+                <div className="rounded border border-dashed border-slate-200 bg-slate-50/60 p-6 text-center">
                   <p className="text-sm text-slate-600">No saved address yet.</p>
                   <Button
                     size="sm"
                     onClick={() => setIsAddressFormOpen(true)}
-                    className="mt-3 rounded-lg text-xs transition-all duration-200 active:scale-95"
+                    className="mt-3 rounded text-xs transition-all duration-200 active:scale-95"
                   >
                     Add Shipping Address
                   </Button>
                 </div>
               )
             ) : (
-              <form onSubmit={handleSubmitShippingAddress} className="rounded-lg border border-slate-100 bg-slate-50/50 p-5 space-y-4">
+              <form
+                onSubmit={handleSubmitShippingAddress}
+                className="rounded border border-slate-100 bg-slate-50/50 p-5 space-y-4"
+              >
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
                   <h3 className="text-sm font-bold text-slate-800">Add New Address</h3>
                   <button
@@ -264,7 +265,7 @@ const CheckoutPage = () => {
                       onChange={onAddressChange}
                       required
                       placeholder="e.g. Sok San"
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
+                      className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
                     />
                   </div>
                   <div className="space-y-1">
@@ -275,7 +276,7 @@ const CheckoutPage = () => {
                       onChange={onAddressChange}
                       required
                       placeholder="e.g. 012 345 678"
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
+                      className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -288,7 +289,7 @@ const CheckoutPage = () => {
                     onChange={onAddressChange}
                     required
                     placeholder="e.g. St. 2004, Sangkat Teuk Thla"
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
+                    className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -300,7 +301,7 @@ const CheckoutPage = () => {
                     onChange={onAddressChange}
                     required
                     placeholder="Phnom Penh"
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
+                    className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -310,11 +311,11 @@ const CheckoutPage = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => setIsAddressFormOpen(false)}
-                    className="rounded-lg transition-all duration-200 active:scale-95"
+                    className="rounded transition-all duration-200 active:scale-95"
                   >
                     Cancel
                   </Button>
-                  <Button type="submit" size="sm" className="rounded-lg transition-all duration-200 active:scale-95">
+                  <Button type="submit" size="sm" className="rounded transition-all duration-200 active:scale-95">
                     Save Address
                   </Button>
                 </div>
@@ -323,7 +324,7 @@ const CheckoutPage = () => {
           </div>
 
           {/* Cart Items Review Card */}
-          <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-md space-y-4 transition-shadow hover:shadow-lg">
+          <div className="rounded-md border border-slate-100 bg-white p-6 space-y-4 transition-shadow">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="size-4 text-[#C8102E]" />
@@ -334,7 +335,7 @@ const CheckoutPage = () => {
             <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto no-scrollbar">
               {cart?.items.map((item) => (
                 <div key={item.id} className="flex items-center gap-3.5 py-3 first:pt-0 last:pb-0">
-                  <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-slate-50 p-1 flex items-center justify-center border border-slate-100">
+                  <div className="relative size-14 shrink-0 overflow-hidden rounded bg-slate-50 p-1 flex items-center justify-center border border-slate-100">
                     <Image
                       width={56}
                       height={56}
@@ -362,14 +363,14 @@ const CheckoutPage = () => {
         {/* Right Column: Payment Method & Order Summary */}
         <div className="flex flex-col gap-6 lg:col-span-5">
           {/* Payment Method Card */}
-          <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-md space-y-4 transition-shadow hover:shadow-lg">
+          <div className="rounded-md border border-slate-100 bg-white p-6 shadow-md space-y-4 transition-shadow hover:shadow-lg">
             <h2 className="text-base font-bold text-slate-900">Choose Payment Method</h2>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => setPaymentMethod(PaymentMethod.KHQR)}
-                className={`flex items-center gap-3 rounded-xl border p-4 text-left font-semibold transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${
+                className={`flex items-center gap-3 rounded-md border p-4 text-left font-semibold transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${
                   paymentMethod === PaymentMethod.KHQR
                     ? 'border-[#C8102E] bg-red-50/60 text-[#C8102E] ring-2 ring-[#C8102E]/20 shadow-sm'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:shadow-xs'
@@ -385,7 +386,7 @@ const CheckoutPage = () => {
               <button
                 type="button"
                 onClick={() => setPaymentMethod(PaymentMethod.COD)}
-                className={`flex items-center gap-3 rounded-xl border p-4 text-left font-semibold transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${
+                className={`flex items-center gap-3 rounded-md border p-4 text-left font-semibold transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${
                   paymentMethod === PaymentMethod.COD
                     ? 'border-[#C8102E] bg-red-50/60 text-[#C8102E] ring-2 ring-[#C8102E]/20 shadow-sm'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:shadow-xs'
@@ -401,7 +402,7 @@ const CheckoutPage = () => {
           </div>
 
           {/* Order Summary Card */}
-          <div className="rounded-xl border border-slate-100 bg-white p-6 shadow-md space-y-4 transition-shadow hover:shadow-lg">
+          <div className="rounded-md border border-slate-100 bg-white p-6 shadow-md space-y-4 transition-shadow hover:shadow-lg">
             <h2 className="text-base font-bold text-slate-900">Order Summary</h2>
 
             <div className="space-y-2.5 text-sm">
@@ -427,7 +428,7 @@ const CheckoutPage = () => {
               onClick={handleSubmitOrder}
               disabled={!cart?.items.length}
               size="lg"
-              className="w-full rounded-lg py-3 font-semibold shadow-lg shadow-[#C8102E]/25 hover:shadow-[#C8102E]/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 text-base"
+              className="w-full rounded py-3 font-semibold hover:shadow-[#C8102E]/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 text-base"
             >
               Place Order &bull; ${total.toFixed(2)}
             </Button>
